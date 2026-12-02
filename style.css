@@ -1,0 +1,93 @@
+/* MindHelp.chat — minimalistyczna otoczka dla pełnego sklepu Spreadshop.
+   Reguły są prefiksowane .mh-, żeby nie nadpisywać styli samego Spreadshop. */
+:root {
+  --mh-ink: #25211e;
+  --mh-muted: #6d625b;
+  --mh-cream: #f7f2eb;
+  --mh-cream-deep: #f0e8dc;
+  --mh-red: #ad1837;
+  --mh-border: #e7ded2;
+  --mh-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; color:var(--mh-ink); background:#ffffff; font-family:var(--mh-font); }
+.mh-wrap { width:min(1390px, calc(100% - 64px)); margin-inline:auto; }
+.mh-visually-hidden { position:absolute!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; overflow:hidden!important; width:1px!important; height:1px!important; padding:0!important; border:0!important; }
+.mh-skip { position:absolute; z-index:9999; left:16px; top:-55px; padding:12px 20px; background:#fff; color:#171717; border:2px solid var(--mh-red); border-radius:6px; }
+.mh-skip:focus { top:12px; }
+.mh-header { background:var(--mh-cream); border-bottom:1px solid var(--mh-border); }
+.mh-header-inner { min-height:76px; display:flex; align-items:center; gap:24px; }
+.mh-wordmark { color:var(--mh-ink); font-size:clamp(1.22rem, 1.7vw, 1.66rem); font-weight:800; letter-spacing:-.055em; line-height:1; white-space:nowrap; text-decoration:none; }
+.mh-dot,.mh-footer-brand span { color:var(--mh-red); }
+.mh-header-label { font-size:10px; font-weight:700; letter-spacing:.14em; color:#846f64; border-left:1px solid #d5c9b9; padding-left:23px; white-space:nowrap; }
+.mh-header-nav { margin-left:auto; display:flex; align-items:center; gap:24px; }
+.mh-header-nav a { color:var(--mh-ink); text-decoration:none; font-size:.89rem; font-weight:650; white-space:nowrap; }
+.mh-header-nav a:hover, .mh-header-nav a:focus-visible { color:var(--mh-red); }
+.mh-intro { background:var(--mh-cream); }
+.mh-intro-inner { display:flex; justify-content:space-between; align-items:center; gap:22px; padding-block:18px; }
+.mh-intro-title { font-family: Georgia,"Times New Roman",serif; font-size:clamp(1.15rem, 1.95vw, 1.72rem); letter-spacing:-.02em; margin:0; }
+.mh-intro-title em { font-weight:400; font-style:italic; color:var(--mh-red); }
+.mh-intro-note { margin:0; color:var(--mh-muted); letter-spacing:.08em; text-transform:uppercase; font-size:.72rem; font-weight:700; white-space:nowrap; }
+.mh-store-shell { width:min(1530px,100%); margin-inline:auto; min-height:620px; background:#fff; }
+#myShop { min-height:620px; width:100%; }
+.mh-shop-loading { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:410px; text-align:center; padding:40px 24px; color:var(--mh-muted); }
+.mh-shop-loading>p { margin:15px 0 0; }
+.mh-loading-mark { display:block; width:38px; height:38px; border:3px solid #f1e6dc; border-top-color:var(--mh-red); border-radius:50%; animation:mh-spin .9s linear infinite; }
+.mh-shop-help { font-size:.87rem; line-height:1.6; }
+.mh-shop-help a { color:var(--mh-red); text-underline-offset:3px; }
+@keyframes mh-spin { to { transform:rotate(360deg); } }
+.mh-story { background:var(--mh-cream); border-top:1px solid var(--mh-border); border-bottom:1px solid var(--mh-border); padding-block:65px 70px; }
+.mh-story-content { display:grid; grid-template-columns: 1.05fr .95fr; column-gap: clamp(40px, 8vw, 140px); align-items:center; }
+.mh-eyebrow { margin:0 0 15px; color:var(--mh-red); font-size:.72rem; letter-spacing:.18em; font-weight:800; }
+.mh-story h2 { font-family: Georgia,"Times New Roman",serif; font-size:clamp(1.65rem, 3vw, 2.75rem); font-weight:500; line-height:1.22; letter-spacing:-.032em; margin:0; max-width:560px; }
+.mh-story-text p { margin:0 0 19px; line-height:1.85; color:var(--mh-muted); font-size:.96rem; }
+.mh-text-link { color:var(--mh-red); font-weight:750; text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:3px; }
+.mh-text-link:hover { color:#78152a; }
+.mh-footer { background:#272321; color:#faf5ee; padding-block:41px 23px; }
+.mh-footer-main { display:flex; gap:28px; justify-content:space-between; align-items:start; padding-bottom:31px; }
+.mh-footer-brand { font-size:1.23rem; font-weight:800; letter-spacing:-.05em; margin:0 0 7px; }
+.mh-footer-tagline { margin:0; color:#d4c7bd; font-size:.84rem; }
+.mh-social { display:flex; gap:20px; flex-wrap:wrap; align-items:center; }
+.mh-social a, .mh-footer-bottom a { color:#f5ece4; text-decoration:none; font-size:.84rem; }
+.mh-social a:hover, .mh-footer-bottom a:hover { color:#f19aa6; }
+.mh-footer-bottom { border-top:1px solid #514640; padding-top:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; column-gap:24px; row-gap:12px; }
+.mh-footer-bottom p { margin:0; font-size:.74rem; color:#b8aca4; }
+.mh-footer-bottom nav { display:flex; gap:18px; flex-wrap:wrap; }
+.mh-footer-bottom a { font-size:.75rem; color:#d8c8be; }
+.mh-article { background:var(--mh-cream); min-height:calc(100vh - 270px); padding:70px 0 95px; }
+.mh-article-inner { max-width:900px; }
+.mh-article h1 { margin:0 0 22px; line-height:1.15; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.4rem,6vw,4.4rem); font-weight:500; letter-spacing:-.04em; }
+.mh-article p { font-size:1.04rem; line-height:1.8; color:#4e4641; }
+.mh-article .mh-intro-copy { font-size:1.24rem; color:#433933; }
+.mh-article a { color:var(--mh-red); }
+.mh-button { background:var(--mh-red); color:#fff!important; display:inline-block; border-radius:4px; font-weight:750; padding:14px 22px; text-decoration:none; margin-top:17px; }
+.mh-button:hover { background:#84142a; }
+.mh-article-note { border-top:1px solid #e0d6ca; margin-top:45px; padding-top:23px; font-size:.86rem!important; }
+a:focus-visible { outline:2px solid var(--mh-red); outline-offset:4px; }
+@media (max-width:840px) {
+ .mh-wrap { width:min(100% - 34px,1390px); }
+ .mh-header-inner { min-height:66px; gap:14px; }
+ .mh-header-label { display:none; }
+ .mh-header-nav { gap:15px; }
+ .mh-header-nav a { font-size:.79rem; }
+ .mh-intro-inner { padding-block:16px; }
+ .mh-intro-note { display:none; }
+ .mh-story-content { grid-template-columns:1fr; gap:23px; }
+ .mh-story { padding-block:46px; }
+ .mh-footer-main { flex-direction:column; gap:25px; }
+ .mh-footer-bottom { align-items:start; flex-direction:column; }
+}
+@media (max-width:400px) {
+ .mh-header-nav a:first-child { display:none; }
+ .mh-wordmark { font-size:1.2rem; }
+}
+@media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto;} .mh-loading-mark {animation:none;} }
+
+/* Dokumenty (polityka prywatności) w tej samej otoczce co „O projekcie”. */
+.mh-legal section { padding:26px 0 8px; border-bottom:1px solid #e0d6ca; }
+.mh-legal section:last-of-type { border-bottom:0; }
+.mh-article h2 { margin:0 0 12px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.4rem,2.6vw,1.9rem); font-weight:500; line-height:1.25; letter-spacing:-.02em; color:var(--mh-ink); }
+.mh-article ul { margin:0 0 18px; padding-left:21px; }
+.mh-article li { margin-bottom:8px; font-size:1.04rem; line-height:1.8; color:#4e4641; }
+.mh-article .mh-eyebrow { color:var(--mh-red); font-size:.72rem; line-height:1.4; } /* .mh-article p nadpisywało kolor i rozmiar */
